@@ -1,0 +1,358 @@
+# ライセンス / License
+
+このリポジトリは HD2D UI、既存ゲームの接続コード・再構成定義・ゲームデータを管理します。
+原作ソースは外部の固定版からビルド時に用意し、このリポジトリには同梱しません。
+原作由来の部分には引き続き各原作の使用許諾が適用されます。以下はその案内です。
+
+This repository contains the HD2D UI, game adapters, patches and game data.
+Upstream game sources are prepared externally from pinned revisions and are not bundled here.
+The respective upstream license terms still apply to derived portions, as outlined below.
+
+変更の内容は `README.md` に書いてあります（変愚蛮怒の追加条項 (2) の要件です）。
+The changes are documented in `README.md`, as required by condition (2) of Hengband's
+additional terms.
+
+この派生版には許諾の違う部分があります。部分ごとの許諾は次のとおりです（原文は各節と
+`THIRD-PARTY-NOTICES.txt` にあります）。
+
+| 部分 | 許諾 | 節 |
+| --- | --- | --- |
+| 変愚蛮怒・短愚蛮怒・幻想蛮怒・FroxComposband、画面（`hd2d/`）、共通コード（`presentation/` `platform/`）、アダプタ、ツール | Moria / Angband 使用許諾（営利目的の配布を認めない） | §1 |
+| Angband・Umoria のコアに組み込まれる、この派生版の作者のコード（`angband/adapter/` `umoria/adapter/` と、それらが組み込む `presentation/` `platform/` のファイル） | §1 に加えて GPL v2 以降でも提供 | §7 |
+| Dungeon Crawl Stone Soup（DCSS）日本語版のコアに組み込まれる、この派生版の作者のコード（`dcss/adapter/` と、それが組み込む `presentation/` `platform/` のファイル） | §1 に加えて GPL v2 以降でも提供 | §7 |
+| TOband（`toband/`） | §1 と同じ Moria / Angband 使用許諾＋変愚蛮怒の追加条項。クエスト「ブリュンヒルド強奪」のマップは NetHack General Public License | §1.3 |
+| NetHack のコアに組み込まれる、この派生版の作者のコード（`nethack/adapter/` と、それが組み込む `presentation/` `platform/` のファイル） | §1 に加えて NetHack General Public License でも提供 | §12 |
+| Sil-Q | GPL v2 または Angband 使用許諾 | §2 |
+| Angband 4.2.6 | GPL v2（原作の二重許諾から GPL v2 を選ぶ） | §3 |
+| Umoria 5.7 系 | GPL v3 | §4 |
+| Rogue 3.6 / Rogue 5.4 | BSD 3 条項 | §5 |
+| RogueClone2 | 原作者の条件（営利目的で販売しない・資料を添付する・制限を加えない） | §6 |
+| NetHack 5.0 と NetHackJP（コア 2 本と、原作のタイルから作った絵） | NetHack General Public License | §12 |
+| Dungeon Crawl Stone Soup 0.34.1 日本語版 | GPL v2 以降（タイルの絵の大半は CC0。付属ライブラリ lua・pcre・sqlite・zlib と字は各自の許諾） | §11 |
+
+---
+
+## 1. Moria / Angband 使用許諾（大部分のコードに適用されます）
+
+変愚蛮怒・短愚蛮怒、幻想蛮怒、FroxComposband の原作由来の部分（接続コード・データ・`tools/core_sources/recipes/`）は
+いずれも Moria / Angband 系のゲームで、次の使用許諾に従います。
+
+```
+Copyright (c) 1997 Ben Harrison, James E. Wilson, Robert A. Koeneke
+
+This software may be copied and distributed for educational, research,
+and not for profit purposes provided that this copyright and statement
+are included in all such copies.  Other copyrights may also apply.
+```
+
+> このソフトウェアは教育や研究のためならば、そして利益を目的としないのならば
+> 複写および配布してよい。ただし、配布する全てのコピーにこの著作権表記と
+> 使用許諾文章が記載されていなければならない。この表記に加えて別の著作権も
+> 適用する事ができる。
+
+元になった Moria と Umoria の著作権表記も残します。
+
+```
+Based on Moria:  Copyright (c) 1985 Robert Alan Koeneke
+and Umoria:      Copyright (c) 1989 James E. Wilson
+```
+
+### 1.1 変愚蛮怒の追加条項（変更した版を配布するときに適用されます）
+
+変愚蛮怒を変更した版や、変愚蛮怒の一部を含むプログラムを配布するときは、上の使用許諾に
+加えて次の 3 つを満たす必要があります。全文は `lib/help/jlicense.txt` にあります。
+
+| | 条項 | この派生版での対応 |
+| --- | --- | --- |
+| (1) | 全ての著作権表記をそのままの形で含むこと | `lib/help/jlicense.txt` を同梱し、この文書にも引用しています |
+| (2) | 変更を加えた事実と変更の内容を明記すること | `README.md` に書いています |
+| (3) | スコアサーバーにスコアを送信できないようにすること | 送信の機能をビルドから外しています（下記） |
+
+(3) について。幻想蛮怒のワールドスコア送信は、外部の作業用ソース `gensoband/src/z-config.h` で `WORLD_SCORE` を
+定義しないことでビルドから外しています。変愚蛮怒のクラッシュ報告の送信も、`DISABLE_NET` を
+定義して無効にしています（`VisualStudio/HengbandCore`、`TangbandCore`、Android の
+`CMakeLists.txt`）。ビルドした実行ファイルに送信先のアドレスが残っていないことを確認しています。
+
+### 1.2 変愚蛮怒の著作権者
+
+全文は `lib/help/jlicense.txt` にあります。以下は原文から抜粋した氏名です。
+
+```
+変愚蛮怒                      Mr.hoge
+日本語版 Zangband の日本語化   板倉
+日本語版 Angband 2.8.3-1.2.6  しとしん(内海清秀)、エルロック、
+                              ＦＩＲＳＴ(白方健太郎)、sayu(YOKOYAMA Atsushi)、
+                              岸康司、TeO、怒涛の暇人(金光寛峯)、VOLKO(城戸イサム)
+```
+
+
+### 1.3 TOband（`toband/`）
+
+TOband は変愚蛮怒を元にした派生版で、§1 の Moria / Angband 使用許諾と §1.1 の変愚蛮怒の追加条項に従います。
+TOband の著作権と使用許諾の原文は原作の `lib/help/jlicense.txt` で、配布物では
+`licenses/Toband-jlicense.txt`（UTF-8 に写したもの）と `toband/lib/help/jlicense.txt` に入っています。
+原作の `readme_angband` も `licenses/Toband-readme_angband.txt` として添えます。
+
+- (3) のスコアの送信は、原作の `report.c` を組まず、何もしない `report_score()`（`toband/adapter/tb_report_stub.c`）
+  に置き換えて外しています。
+- クエスト「ブリュンヒルド強奪」のマップは NetHack 3.6 の `castle.des` が元です。そのため NetHack General
+  Public License が掛かります。原文は `toband/lib/file/nethack-license.txt` と `licenses/Toband-nethack-license.txt` にあります。
+- 原作の中の商標の記載（オウガバトルシリーズの登録商標の権利者）も `jlicense.txt` のまま残しています。
+
+---
+
+## 2. Sil-Q（`silq/`）
+
+Sil-Q は GPL v2 と Angband 使用許諾のどちらかを選べるデュアルライセンスです。原文は
+`silq/LICENSE.md` にあります。原文では派生版でもこの二重の表記を残すことが推奨されているため、
+`silq/LICENSE.md` をそのまま同梱しています。
+
+Sil-Q のフォント・音・画像はライセンスが本体と別なので、このリポジトリには取り込んでいません。
+
+---
+
+## 3. Angband 4.2.6（`angband/`）
+
+Angband は GNU GPL v2 と Angband 使用許諾のどちらかを選べる二重許諾です。原文は
+`angband/LICENSE.md` にあります（原作の `copying.rst` の写しです）。
+
+- この派生版は、Angband のコア（`AngbandCore.exe`）を **GPL v2 を選んで**配布します。
+- GPL v2 の全文は `third_party/licenses/GPL-2.0.txt` にあり、配布物には `licenses/GPL-2.0.txt` として入ります。
+  `silq/LICENSE.md`（「GNU General Public License (GPL)」の節）か
+  <https://www.gnu.org/licenses/old-licenses/gpl-2.0.html> にもあります。
+- 原作の記載は、派生版でも二重の表記を残すことを勧めています。そのため `angband/LICENSE.md`
+  をそのまま置いています。
+- Angband のソースと、ゲームデータ（`lib/gamedata` など）はこのリポジトリに含めません。
+  固定版から用意する手順は §8 にあります。
+- Angband のタイル・フォント・音（`lib/tiles` `lib/fonts` `lib/sounds` `lib/icons`）は取り込んでいません。
+  これらは本体とは別の条件で配られています（Shockbolt のタイルは、改変に作者の許可が要り、
+  商用利用には明示の許諾が要ります）。
+- 著作権の表記は `THIRD-PARTY-NOTICES.txt` にもあります。
+
+---
+
+## 4. Umoria 5.7 系（`umoria/`）
+
+Umoria 5.7 系は GNU GPL v3 です。原作の各ソースファイルには SPDX の識別子として
+`GPL-3.0-or-later` が書かれていますが、この派生版は Umoria のコア（`UmoriaCore.exe`）を
+**GPL v3** で配布します。
+
+- GPL v3 の全文は、配布物の `licenses/Umoria-LICENSE.txt`（原作の `LICENSE` そのもの）にあります。
+- 著作権者は、Robert A. Koeneke（1981-86）、James E. Wilson（1987-94）、Umoria 5.7.x の
+  Michael R. Cook と、原作の `AUTHORS` に挙がっている人々です。
+- Umoria のソースと、ゲームデータ（原作の `data/`）はこのリポジトリに含めません。
+  用意する手順は §8 にあります。
+- GPL v3 の通知文は `THIRD-PARTY-NOTICES.txt` にあります。
+- このリポジトリの `umoria/lang/ja/` は、英語の原文を鍵にした日本語の訳の表です。
+
+---
+
+## 5. Rogue 3.6 / Rogue 5.4（`rogue36/` `rogue54/` `rogue_legacy/`）
+
+Rogue 3.6（NewRogue 3.6.4）と Rogue 5.4（5.4.4）は BSD 3 条項の許諾です。原作の
+`LICENSE.TXT`（Michael Toy・Ken Arnold・Glenn Wichman の表記と、取り込まれた部分の
+Nicholas J. Kisseberth・David Burren などの表記を含む）の全文を `THIRD-PARTY-NOTICES.txt` に
+載せています。配布物には原作の `LICENSE.TXT` を `licenses/Rogue36-LICENSE.txt`
+`licenses/Rogue54-LICENSE.txt` として入れています。
+
+---
+
+## 6. RogueClone2（`rogue2/`）
+
+RogueClone2（rogueclone2s 系。Tim Stoehr の Rogue Clone の流れをくむ日本語版）は、
+原作の `COPYING` に書かれた条件に従います。要点は次のとおりです（全文は
+`THIRD-PARTY-NOTICES.txt` に引用しています）。
+
+(1) 利益を目的として販売しないこと
+(2) すべてのドキュメントを付属させること
+(3) 配布したソースまたは実行ファイルの利用・改変・再配布に、さらに制限を加えないこと
+
+加えて、Rogue Clone の原作者（Tim Stoehr）は、ソースの配布にあたって、ソース先頭の注釈を
+取り除かないこと、作ったのが原作者であることを明示すること、個人的な利益を得ないことを
+求めています。
+
+- RogueClone2 のソースと日本語のメッセージ表（`rogue2/mesg`）はこのリポジトリに含めません。
+  用意する手順は §8 にあります。
+- 原作の `README` `COPYING` `AUTHORS` など、原作に付いているドキュメントは、上の (2) に従って
+  配布物に添えます（`licenses/RogueClone2/`。原作は EUC-JP なので UTF-8 に写しています。
+  作り方は `tools/package/license_docs.py`）。
+
+---
+
+## 7. 許諾の違うコアが同じ配布物に入ることについて
+
+- 配布物は、画面（`HengbandHd2d.exe`）と、ゲームごとのコアの実行ファイル（`HengbandCore.exe`
+  `AngbandCore.exe` `UmoriaCore.exe` `DcssCore.exe` `NetHackCore.exe` など 14 本）でできています。それぞれ別の実行ファイルです。
+- 画面はコアを子プロセスとして起動し、パイプで、この派生版のプロトコル（バージョン 1）を使って
+  やりとりします。画面とコア、コアどうしは、ライブラリとしてリンクされていません。
+- 画面のソース（`hd2d/`）に、Angband・Umoria・Rogue 系の原作のコードは含まれていません。
+- 各コアの実行ファイルは、そのコアの原作のソース（固定版から再構成したもの。§8）に、
+  この派生版のアダプタ（`<コア名>/adapter/`）と共通のコード（`presentation/` `platform/` と
+  `third_party/cpp/` のヘッダーだけのライブラリ）をコンパイルして加えたものです。つまり
+  `AngbandCore.exe`（GPL v2）と `UmoriaCore.exe`（GPL v3）は、原作の GPL のコードと、
+  この派生版のアダプタ・共通のコードを 1 つの実行ファイルに含みます。
+- **この派生版の作者は、Angband と Umoria のコアの実行ファイルに組み込まれる自分のコードを、§1 の
+  使用許諾に加えて GNU GPL v2 以降（GPL v2 or later）でも提供します。** 対象は `angband/adapter/`
+  `umoria/adapter/` と、これらのコアに組み込まれる `presentation/` `platform/` のファイル
+  （`tools/angband/build_windows.py` と `tools/umoria/build_windows.py` が組み込むもの。
+  `presentation/frame/frame_codec.cpp` `protocol_messages.cpp` `protocol_transport.cpp`
+  `presentation/bridge/input_event_adapter.cpp` `native_targeting_runtime.cpp`
+  `platform/portable/legacy_os.cpp` と、それらが取り込むヘッダー）です。これらは変愚蛮怒の
+  原作のコードを含みません。
+- これにより、`AngbandCore.exe` は全体を GPL v2、`UmoriaCore.exe` は全体を GPL v3 の条件で
+  配布します。§1 の営利目的の配布の制限は、この 2 つの実行ファイルには加えません。
+- **同じく、DCSS のコア（`DcssCore.exe`）に組み込まれる、この派生版の作者のコードも、§1 の使用許諾に加えて
+  GNU GPL v2 以降（GPL v2 or later）でも提供します。** 対象は `dcss/adapter/` と、これが組み込む
+  `presentation/frame/frame_codec.cpp` `protocol_messages.cpp` `protocol_transport.cpp`
+  `presentation/bridge/input_event_adapter.cpp` `platform/portable/legacy_os.cpp` と、それらが取り込むヘッダー
+  （`VisualStudio/DcssCore/DcssCore.vcxproj`・`tools/core_sources/dcss_core.cmake` が組み込むもの）です。
+  これらは変愚蛮怒の原作のコードを含みません。これにより `DcssCore.exe` は全体を GPL v2 以降の条件で配布し、
+  §1 の営利目的の配布の制限はこの実行ファイルには加えません。画面のソース（`hd2d/dcss/`）は `DcssCore.exe` に
+  含まれません（別の実行ファイル `HengbandHd2d.exe` の一部です）。
+- The author of this derivative also licenses their own code that is built into the Angband and
+  Umoria cores (listed above) under the GNU GPL, version 2 or (at your option) any later version,
+  in addition to the license in §1. `AngbandCore.exe` is therefore distributed under GPL v2 and
+  `UmoriaCore.exe` under GPL v3 as a whole.
+- Likewise, the author licenses their own code that is built into the DCSS core (`dcss/adapter/` and the
+  `presentation/` and `platform/` files it builds in, listed above) under the GNU GPL, version 2 or (at your
+  option) any later version, in addition to the license in §1. `DcssCore.exe` is therefore distributed under
+  GPL v2 or later as a whole. The screen code for DCSS (`hd2d/dcss/`) is part of `HengbandHd2d.exe`, not of the core.
+
+---
+
+## 8. GPL のコア（Angband・Umoria・DCSS）の対応するソース
+
+`AngbandCore.exe`（GPL v2）と `UmoriaCore.exe`（GPL v3）と `DcssCore.exe`（GPL v2 以降）の対応するソースは、次の 2 つを
+組み合わせて得られます。
+
+1. **上流の固定版**（原作そのまま）
+
+   | コア | 上流 | 固定のコミット |
+   | --- | --- | --- |
+   | Angband 4.2.6 | <https://github.com/angband/angband> | `f3082213b73f3e463e3d0d60bff4b00462beae6e`（タグ 4.2.6） |
+   | Umoria 5.7.15 | <https://github.com/dungeons-of-moria/umoria> | `3bf8abc4f76812810e59d738492c7b61fb8f1bb6` |
+   | DCSS 0.34.1 日本語版（上流は <https://github.com/crawl/crawl>） | <https://github.com/higesho/crawl-ja> | `190a5a5e2bc0e7ea1bd6047d2c66656b5d8ad5d8`（タグ 0.34.1-ja6） |
+
+   コミットは `tools/core_sources/manifest.json` にも書いてあります。
+2. **このリポジトリ**: 原作との差分の定義（`tools/core_sources/recipes/angband.json`
+   `tools/core_sources/recipes/umoria.json` `tools/core_sources/recipes/dcss.json`）、アダプタ（`angband/adapter/` `umoria/adapter/` `dcss/adapter/`）、
+   共通のコード（`presentation/` `platform/` `third_party/cpp/`）、組み立ての手順
+   （`tools/angband/` `tools/umoria/` `tools/dcss/` `tools/targeting/`）。配布物と同じ版には、その配布物を
+   作ったリリースのタグ（またはコミット）を使ってください。
+
+手順（詳しくは `README.md` の「ビルド」）:
+
+```
+# 上流を ../roguelike-cores/upstream/angband と ../roguelike-cores/upstream/umoria に
+# clone し、上の固定コミットに合わせる（detached HEAD）。prepare.py は他のコアの原作も
+# 要るので、全部の取得先は README.md の「原作の用意」を見てください
+python tools/core_sources/prepare.py                # 原作の固定版とレシピから、改変後のソースを再構成して検証する
+python tools/core_sources/prepare_original_data.py  # Angband の lib/ など、原作のデータを写す
+python tools/angband/build_windows.py               # AngbandCore.exe
+python tools/umoria/build_windows.py                # UmoriaCore.exe
+python tools/dcss/build_core.py                     # DcssCore.exe（DCSS の生成物 → 組み立て → 実行時のデータ）
+```
+
+`prepare.py` は、固定コミットのオブジェクトから範囲を取り出して再構成した全ファイルを
+SHA-256 で検証します。このリポジトリのレシピに、原作のソースの本文は含まれていません。
+DCSS は、原作のファイルを 1 行も書き換えずにそのまま範囲コピーします（付属ライブラリ lua・pcre・sqlite・zlib の固定コミットも
+レシピが指します）。
+
+---
+
+## 9. 素材について
+
+ボクセルモデル（`.vox`）・音の素材は、このリポジトリに含めていません。これらを含む
+ビルド済みのパッケージは <https://github.com/higesho/hengband-hd2d/releases> にあります。
+タイル画像（全部で約 2.2GB）は、このリポジトリにも、現在の配布物にも含めていません。
+**ただし DCSS だけは、原作のタイルの画像ページ・画面の部品が使う絵・そこから作ったボクセルのモデルを配布物に含めます**（§11）。
+
+- ボクセルモデルは `tools/voxel/` の Python スクリプトで生成したものです
+- 幻想蛮怒の実体の絵を「8 画素」にしたときの板（`gensoband/assets/slab/G8_*`）は、有志の「幻想蛮怒タイルセット」
+  （新規ドット絵 REN@multilockon 氏・元のタイル版 みやまさ氏。2026-10-31 版）から `tools/gensoband/gb_tile8_tiles.py` で作ったものです。
+  タイルセットは改変と再配布を禁じていますが、作者の許可を得て、作った板を配布物に含めています。
+  この板とタイルセットの改変・再配布には作者の許可が要ります
+- 変愚・短愚の実体の絵を「32 画素」（既定）にしたときの板（`assets/voxel/slab/H32_*`）は、変愚蛮怒の公式の 32 画素の
+  タイル Original32（dis- 氏。hengband.xtra の `graf/original32.png`。CC0 1.0）から `tools/voxel/original32_tiles.py` で作ったものです
+- タイル画像は画像生成 AI（ComfyUI / Stable Diffusion）で生成したものです（配布していません）。
+  生成に使ったワークフローは含めていません
+
+タイル画像は画像生成 AI の出力なので、権利の扱いは国や用途によって異なる可能性があります。
+再配布・改変・商用利用を考える場合は各自でご確認ください。なお、§1 の使用許諾が適用される部分は、
+営利目的の配布を認めていない点にもご注意ください。
+
+---
+
+## 10. 無保証
+
+```
+本プログラムを使用したことによって生じたいかなる損害についても
+製作者はその責任を負いません。
+
+The authors assume no responsibility for any damage caused by the use of
+this program.
+```
+
+---
+
+## 11. Dungeon Crawl Stone Soup 0.34.1 日本語版（`dcss/`）
+
+DCSS は GNU GPL v2、またはそれ以降の版（GPL v2 or later）です。原作の `LICENSE`（GPL v2 の全文と、
+別の許諾の部分の一覧を含む）は配布物の `licenses/Dcss-LICENSE.txt` として入ります。この派生版は DCSS のコア
+（`DcssCore.exe` とその Android／Linux の実行ファイル）を **GPL v2 以降で**配布します。
+
+- 日本語版（<https://github.com/higesho/crawl-ja>、タグ 0.34.1-ja6）は、上流の DCSS
+  （<https://github.com/crawl/crawl>）の日本語化の派生で、同じ `LICENSE` に従います。
+  著作者の名簿は `licenses/Dcss-CREDITS.txt`（上流の `CREDITS.txt`）にあります。
+- 上流の `LICENSE` が挙げる別の許諾の部分（すべて GPL と両立します）のうち、コアに組み込まれるのは
+  CC0／パブリックドメイン（タイルの大半・`perlin.cc`）、MIT（`json.cc`・`worley.cc`）、Apache v2 または MIT（`pcg.cc`）です。
+  付属ライブラリは Lua（MIT）・PCRE（BSD）・SQLite（著作権の放棄）・zlib（zlib 使用許諾）で、
+  原文を `licenses/Dcss-*` に添えています（`THIRD-PARTY-NOTICES.txt` に一覧があります）。
+- **ソースの入手**: §8 のとおりです。上流の日本語版の固定コミット（`190a5a5e2bc0e7ea1bd6047d2c66656b5d8ad5d8`）と、
+  このリポジトリのレシピ（`tools/core_sources/recipes/dcss.json`）・アダプタ（`dcss/adapter/`）・画面の部品（`hd2d/dcss/`）・
+  組み立ての道具（`tools/dcss/`）を組み合わせて、`tools/core_sources/prepare.py` が再構成します。
+  原作の行の書き換えは 0 件です。
+- **タイルの絵**: 上流の `LICENSE` は「タイルと絵の大半は CC0。古い物は事情が複雑なことがある。1 枚ごとの来歴は
+  <https://github.com/crawl/tiles>」と書いています。この派生版は、原作が使っているタイルをそのまま使います。
+  配布物に入るのは、原作のタイルの画像ページ（`dcss/lib/tiles/`・`assets/ui/dcss/`）と、そこから作ったボクセルのモデル（`assets/voxel/dc_*`）です。
+  使ったタイル 265 枚のうち 48 枚は、上流が「CC0 と確認できない」とする一覧に載っています（主に入口・階段・ポータル・店の絵）。
+  一覧との突き合わせは `licenses/Dcss-tiles-used-provenance.tsv`（使った絵の区分）と
+  `licenses/Dcss-tiles-unclear-provenance.tsv`（上流の一覧の全項目）にあります。作者の表記を求める記載は、
+  上流の一覧・作者の名簿・`LICENSE` のどれにもありません。
+- **字**: 原作の区画の字に BIZ UDGothic Regular（SIL Open Font License 1.1）を使います。全文は配布物の
+  `assets/fonts/dcss/OFL.txt` にあります。
+
+---
+
+## 12. NetHack 5.0（`nethack/`）
+
+NetHack は NetHack General Public License（以下、この節では NGPL）です。原文は配布物の
+`licenses/NetHack-LICENSE.txt`（原作の `dat/license`）にあります。
+
+- 配布するコアは 2 本です。英語版（`NetHackCore.exe` とその Android／Linux の実行ファイル）は公式の NetHack
+  （<https://github.com/NetHack/NetHack>、コミット `34e91f177c2686426e46f5e34847183b35a440e8`）から、
+  日本語版（`NetHackJpCore.exe` とその Android／Linux の実行ファイル）は非公式の日本語化 NetHackJP
+  （<https://github.com/satokiyon/NetHackJP>、タグ `NetHackJP-5.0.1-20261024`、
+  コミット `e140552de54de15f40d92087e3489ba0c46ba895`）から組みます。
+- この 2 本の実行ファイルは、全体を NGPL の条件で配布します。
+- **この派生版の作者は、NetHack のコアに組み込まれる自分のコードを、§1 の使用許諾に加えて NGPL でも提供します。**
+  対象は `nethack/adapter/` と、これが組み込む `presentation/frame/frame_codec.cpp` `protocol_messages.cpp`
+  `protocol_transport.cpp` `presentation/bridge/input_event_adapter.cpp` `platform/portable/legacy_os.cpp` と、
+  それらが取り込むヘッダーです。これらは変愚蛮怒の原作のコードを含みません。§1 の営利目的の配布の制限は、
+  この 2 つの実行ファイルには加えません。
+- 画面（`HengbandHd2d.exe`、Android の画面）とほかのコアは別の実行ファイルで、NetHack のコードを含みません。
+  画面と NetHack のコアは、§7 と同じくプロトコルとパイプでやりとりします。Android でも NetHack だけは別のプロセスで動かします。
+- **ソースの入手**: リリースごとに、そのリリースの NetHack のコアを組むのに使ったソース一式を
+  `HengbandHD-nethack-core-source-<版>.zip` として添えています（原作の 2 つの写し、アダプタ、組み込む共通のコード、
+  組み立ての手順）。入手先は <https://github.com/higesho/hengband-hd2d/releases> です。
+  NetHack の原作のファイルは書き換えていません。NetHackJP の変更は原作ファイルの表示のとおり NetHackJP の作者によるものです。
+- **絵**: `nethack/data/`（原作のタイルの絵と、そこから作ったボクセルの板）、`assets/voxel/nh_*`（原作のタイルから作った
+  地形のブロック）、`assets/ui/banner_nethack.png` は NetHack の絵の派生物で、NGPL に従います。
+- 付属の Lua は MIT 型の使用許諾です（`THIRD-PARTY-NOTICES.txt`）。
+
+NetHack is under the NetHack General Public License (NGPL), distributed as `licenses/NetHack-LICENSE.txt`. The two
+NetHack core executables are distributed under the NGPL as a whole. The author of this derivative also licenses
+their own code that is built into those cores (`nethack/adapter/` and the `presentation/` and `platform/` files
+listed above) under the NGPL, in addition to the license in §1. Each release has the complete source used to
+build the NetHack cores attached as `HengbandHD-nethack-core-source-<version>.zip`, available from
+<https://github.com/higesho/hengband-hd2d/releases>. The art derived from the NetHack tiles follows the NGPL.

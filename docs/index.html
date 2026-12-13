@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>変愚蛮怒HD 単体版</title>
-<meta name="description" content="変愚蛮怒と短愚蛮怒の町・荒野・ダンジョンを、ポリゴンの立体で描く画面で遊べる非公式の派生版（Windows）。">
+<meta name="description" content="変愚蛮怒と短愚蛮怒の町・荒野・ダンジョンを、ポリゴンの立体で描く画面で遊べる非公式の派生版（Windows・Android）。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="変愚蛮怒HD 単体版">
-<meta property="og:description" content="変愚蛮怒と短愚蛮怒の町・荒野・ダンジョンを、ポリゴンの立体で描く画面で遊べる非公式の派生版（Windows）。">
+<meta property="og:description" content="変愚蛮怒と短愚蛮怒の町・荒野・ダンジョンを、ポリゴンの立体で描く画面で遊べる非公式の派生版（Windows・Android）。">
 <meta property="og:url" content="https://higesho.github.io/hengband-hd2d-solo/">
 <meta property="og:image" content="https://higesho.github.io/hengband-hd2d-solo/img/morivant.jpg">
 <link rel="stylesheet" href="style.css">
@@ -22,8 +22,9 @@
 <h1>変愚蛮怒HD 単体版</h1>
 <p class="tag">変愚蛮怒（Hengband 3.0.2.7-Beta）と短愚蛮怒を、町・荒野・ダンジョンをポリゴンの立体で描く画面で遊べる、非公式の派生版です。
 13 本のゲームを同じ画面で遊べる<a href="https://higesho.github.io/">変愚蛮怒HD</a>から変愚蛮怒と短愚蛮怒だけを取り出し、見た目をボクセルからポリゴンへ作り直しました。
-ゲームの中身は原作のままで、変わったのは画面です。Windows 版です。</p>
+ゲームの中身は原作のままで、変わったのは画面です。Windows 版と Android 版があります。</p>
 <p><a class="dl" href="https://github.com/higesho/hengband-hd2d-solo/releases/latest/download/HengbandHD-solo-win.zip">Windows 版をダウンロード</a>
+<a class="dl" href="https://github.com/higesho/hengband-hd2d-solo/releases/latest/download/HengbandHD-solo-android.apk">Android 版をダウンロード</a>
 <a class="dl sub" href="https://github.com/higesho/hengband-hd2d-solo/releases/latest">ソースと更新内容（GitHub）</a></p>
 </section>
 
@@ -45,6 +46,7 @@
 
 <div class="text">
 <h2>動かし方</h2>
+<h3>Windows 版</h3>
 <ol>
 <li>ダウンロードした <code>HengbandHD-solo-win.zip</code> を右クリックして「プロパティ」を開き、全般タブのいちばん下にある「許可する」にチェックを入れて OK を押します（展開した後だと、中のファイルが 1 つずつ止められることがあります）。</li>
 <li>zip を展開し、中の <code>HengbandHd2d.exe</code> を起動します。</li>
@@ -55,9 +57,17 @@ Microsoft Visual C++ 再頒布可能パッケージ（x64）が入っていな�
 画質は機能メニュー（F10）で高・中・低の 3 段から選べます。</p>
 <p>セーブデータは展開したフォルダの <code>lib\save</code> に書かれます。<code>cores</code> フォルダの中の exe は画面側から起動される物で、直接起動しても動きません。</p>
 
+<h3>Android 版</h3>
+<ol>
+<li>スマホかタブレットで <code>HengbandHD-solo-android.apk</code> をダウンロードして開き、入れます（提供元の分からないアプリのインストールを許可する必要があります）。</li>
+<li>最初の起動では、遊ぶのに要る素材（約 1.1 GB）を端末の中に展開するので、しばらく待ちます。</li>
+<li>画面に出るバーチャルパッドで操作します。</li>
+</ol>
+<p>要るもの: Android 13 以上の 64 ビット（arm64）の端末と、空き容量 2 GB ほど。画質の既定は「低」です。</p>
+
 <h2>更新履歴</h2>
 <ul>
-<li>2026-12-13 … 一人称の表示と操作を修正。空中の埃を減らしました。</li>
+<li>2026-12-13 … 一人称の表示と操作を修正。空中の埃を減らしました。Android 版を足しました。</li>
 <li>2026-11-29 … 最初の公開。</li>
 </ul>
 

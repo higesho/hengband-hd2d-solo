@@ -1291,3 +1291,16 @@ Hengband / Tangband are set to "32 px", the default) are made from this
 tileset by tools/voxel/original32_tiles.py. The CC0 dedication applies only
 to the Original32 files and does not apply to other graphics, sounds, music
 or the Hengband program.
+
+---------------------------------------------------------
+
+Player characters, monsters and items (assets/character/**/*.h3c,
+assets/item/*.h3c), 2026
+
+Skeleton and animations: Universal Animation Library 1 and 2 (Standard) by
+Quaternius (https://quaternius.com/), dedicated to the public domain under
+CC0 1.0 Universal. https://creativecommons.org/publicdomain/zero/1.0/
+
+The body meshes and textures were generated for this project with
+Qwen-Image 2512 (Apache License 2.0) and TRELLIS.2 (MIT License). The
+weapons, shield and staff were modelled for this project.

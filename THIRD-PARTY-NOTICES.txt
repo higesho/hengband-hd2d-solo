@@ -1294,12 +1294,21 @@ or the Hengband program.
 
 ---------------------------------------------------------
 
-Player characters, monsters and items (assets/character/**/*.h3c,
-assets/item/*.h3c), 2026
+Player characters, equipment, monsters and items (assets/character/**/*.h3c,
+assets/character/gear/**/*.hgp, assets/item/*.h3c), 2026
 
 Skeleton and animations: Universal Animation Library 1 and 2 (Standard) by
 Quaternius (https://quaternius.com/), dedicated to the public domain under
 CC0 1.0 Universal. https://creativecommons.org/publicdomain/zero/1.0/
+
+Two-handed weapon animations (in part): KayKit Adventurers Character Pack 1.0
+by Kay Lousberg (https://www.kaylousberg.com/), CC0 1.0 Universal.
+
+Bow, crossbow and two-handed weapon animations (in part): Human Melee,
+Human Archer and Human Soldier Animations FREE by Kevin Iglesias
+(https://www.keviniglesias.com/). They were retargeted to the bodies of this
+project; the original files are not included and may not be extracted or
+redistributed as animation assets.
 
 The body meshes and textures were generated for this project with
 Qwen-Image 2512 (Apache License 2.0) and TRELLIS.2 (MIT License). The

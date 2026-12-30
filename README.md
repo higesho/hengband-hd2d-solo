@@ -10,6 +10,7 @@
 [変愚蛮怒HD](https://github.com/higesho/hengband-hd2d)（13 本のゲームを同じ画面で遊べる版）から、
 変愚蛮怒と短愚蛮怒の 2 本だけを取り出し、見た目をボクセルからポリゴンへ作り直しました。
 主人公・怪物・床のアイテムも立体の模型で描きます。主人公と怪物は歩いたり攻撃したりします。
+主人公の姿は種族と性別、装備している武器と防具で変わります。
 
 作者: Higesho
 
@@ -93,6 +94,7 @@ An unofficial derivative of Hengband that draws towns, the wilderness and dungeo
 It takes Hengband and Tangband out of [Hengband HD](https://github.com/higesho/hengband-hd2d) (thirteen games on one screen)
 and rebuilds the look with polygons instead of voxels.
 The player, monsters and floor items are 3D models too, and the player and monsters walk and attack.
+The player's look follows race, sex, and the weapons and armour being worn.
 
 Author: Higesho
 

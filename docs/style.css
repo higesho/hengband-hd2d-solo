@@ -102,3 +102,16 @@ header.top nav a[href^="https://higesho.github.io/"] { order: 2; color: var(--go
 header.top nav a[href^="https://higesho.github.io/"]::before { content: "↗ "; }
 header.top nav a[href^="https://higesho.github.io/"]:hover { color: #fff; opacity: 1; }
 header.top nav a:not([href^="https://higesho.github.io/"]) + a[href^="https://higesho.github.io/"] { margin-left: 4px; padding-left: 16px; border-left: 1px solid var(--line); }
+
+/* 言語の切り替え（日本語と英語の本文を 1 つのページに持つ。JavaScript が動かないときは日本語を出す） */
+html[data-lang="en"] .i18n[lang="ja"] { display: none; }
+html:not([data-lang="en"]) .i18n[lang="en"] { display: none; }
+html[data-lang="en"] body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.65; }
+nav.lang { display: flex; justify-content: flex-end; gap: 6px; width: 100%; padding-top: 10px; }
+nav.lang button { font: inherit; font-size: 0.85rem; padding: 2px 12px; background: transparent; color: var(--muted); border: 1px solid var(--line); cursor: pointer; }
+nav.lang button:hover { color: var(--text); }
+nav.lang button[aria-pressed="true"] { background: var(--blue); color: #fff; border-color: var(--cyan); }
+/* 英語のときは、日本語だけの案内（日本語化プロジェクトの帯とリンク集）を出さない */
+html[data-lang="en"] body > header.jpn, html[data-lang="en"] body > aside.jpn-right { display: none; }
+html[data-lang="en"] body.jpn3 { grid-template-columns: minmax(0, 1fr); }
+html[data-lang="en"] body.jpn3 > * { grid-column: 1; }

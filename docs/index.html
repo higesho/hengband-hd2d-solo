@@ -10,13 +10,36 @@
 <meta property="og:description" content="変愚蛮怒と短愚蛮怒の町・荒野・ダンジョンを、ポリゴンの立体で描く画面で遊べる非公式の派生版（Windows・Android）。">
 <meta property="og:url" content="https://higesho.github.io/hengband-hd2d-solo/">
 <meta property="og:image" content="https://higesho.github.io/hengband-hd2d-solo/img/dungeon_3d.jpg">
+<link rel="alternate" hreflang="ja" href="https://higesho.github.io/hengband-hd2d-solo/?lang=ja">
+<link rel="alternate" hreflang="en" href="https://higesho.github.io/hengband-hd2d-solo/?lang=en">
 <link rel="stylesheet" href="style.css">
+<script>
+/* 描画の前に言語を決める。?lang= → 前に選んだもの → 閲覧者の言語（OS・ブラウザ）、の順。日本語でなければ英語。 */
+(function () {
+  var d = document.documentElement, saved = null;
+  var q = location.search.match(/[?&]lang=(ja|en)/i);
+  try { saved = localStorage.getItem('hd2d-lang'); } catch (e) {}
+  var pick = (q && q[1].toLowerCase()) || saved;
+  if (pick !== 'ja' && pick !== 'en') {
+    var n = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    pick = (String(n).slice(0, 2).toLowerCase() === 'ja') ? 'ja' : 'en';
+  }
+  d.setAttribute('data-lang', pick);
+  d.lang = pick;
+  if (pick === 'en') { document.title = 'Hengband HD Standalone'; }
+})();
+</script>
 </head>
 <body>
 <header class="jpn" id="jpn"><div class="jpn-band"><a class="jpn-home" href="https://higesho.github.io/ja/">日本語化プロジェクト</a></div></header>
 <script src="https://higesho.github.io/ja/nav.js"></script>
 
-<main class="band">
+<nav class="lang band" aria-label="Language / 言語">
+  <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+  <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+</nav>
+
+<main class="band i18n" lang="ja">
 <section class="hero">
 <p class="sub">Hengband HD standalone edition</p>
 <h1>変愚蛮怒HD 単体版</h1>
@@ -98,9 +121,120 @@ Microsoft Visual C++ 再頒布可能パッケージ（x64）が入っていな�
 </div>
 </main>
 
-<footer class="foot"><div class="band">
+<footer class="foot i18n" lang="ja"><div class="band">
   <p>非公式の派生版です。変愚蛮怒の開発チームとは関係ありません。</p>
   <p>変愚蛮怒は変愚蛮怒の開発チームと、その元になった作品の作者の作品です。</p>
 </div></footer>
+
+<main class="band i18n" lang="en">
+<section class="hero">
+<p class="sub">Unofficial derivative · free · Windows and Android</p>
+<h1>Hengband HD Standalone</h1>
+<p class="tag">An unofficial derivative of Hengband (3.0.2.7-Beta) and Tangband that draws towns, the wilderness and dungeons in 3D polygons.
+It takes the two games out of <a href="https://higesho.github.io/">Hengband HD</a>, which runs thirteen games on one screen, and rebuilds the look with polygons instead of voxels.
+The game itself is unchanged; only the screen is new.</p>
+<p><a class="dl" href="https://github.com/higesho/hengband-hd2d-solo/releases/latest/download/HengbandHD-solo-win.zip">Download for Windows</a>
+<a class="dl" href="https://github.com/higesho/hengband-hd2d-solo/releases/latest/download/HengbandHD-solo-android.apk">Download for Android</a>
+<a class="dl sub" href="https://github.com/higesho/hengband-hd2d-solo/releases/latest">Source and release notes (GitHub)</a></p>
+</section>
+
+<div class="text">
+<h2>About the game</h2>
+<p>Hengband is a Japanese roguelike RPG descended from Angband and ZAngband. From the towns on the surface you explore randomly generated dungeons,
+with the goal of defeating the final enemy, the Serpent of Chaos. With so many races, classes, magic realms, items and monsters, every adventure is different.</p>
+<p>This edition draws town houses and walls, dungeon rock and lava in 3D, with day and night, weather, lit windows and torchlight.
+The player, monsters and floor items are 3D models too, and the player and monsters walk and attack.
+The player's look follows race, sex, and the weapons and armour being worn. You can switch back to tiles from the feature menu (F10), under Visuals.
+Tangband, a short variant of Hengband, can be chosen on the first menu.</p>
+</div>
+
+<h2>Screenshots</h2>
+<div class="shots">
+  <figure><img src="img/dungeon_3d.jpg" alt="A dungeon room with monsters standing around the 3D player" loading="lazy"><figcaption>A dungeon (3D models)</figcaption></figure>
+  <figure><img src="img/dungeon_tile.jpg" alt="The same room with the player and monsters drawn as tiles" loading="lazy"><figcaption>The same scene with tiles</figcaption></figure>
+  <figure><img src="img/heroes.jpg" alt="Human, dwarf and elf heroes wearing different weapons and armour" loading="lazy"><figcaption>The player changes with race and equipment</figcaption></figure>
+  <figure><img src="img/morivant.jpg" alt="The square and fountain of Morivant seen from above" loading="lazy"><figcaption>Morivant by day</figcaption></figure>
+  <figure><img src="img/telmora.jpg" alt="A street and canal in snowy Telmora" loading="lazy"><figcaption>Telmora</figcaption></figure>
+  <figure><img src="img/night.jpg" alt="The Outpost at night with lit windows and torches" loading="lazy"><figcaption>The Outpost at night</figcaption></figure>
+  <figure><img src="img/volcano.jpg" alt="Lava and rock walls in the volcano dungeon" loading="lazy"><figcaption>The volcano dungeon</figcaption></figure>
+</div>
+
+<div class="text">
+<h2>Getting started</h2>
+<h3>Windows</h3>
+<ol>
+<li>Right-click the downloaded <code>HengbandHD-solo-win.zip</code>, open Properties, tick Unblock at the bottom of the General tab and press OK. If you extract it first, Windows may block the files one by one.</li>
+<li>Extract the zip and run <code>HengbandHd2d.exe</code>.</li>
+<li>Choose New or Load for Hengband or Tangband on the first menu.</li>
+</ol>
+<p>You need 64-bit Windows and a graphics device that supports OpenGL 4.6 (a GeForce GTX 1080 Ti class GPU or better is recommended).
+Without the Microsoft Visual C++ Redistributable (x64), the program exits before a window appears.
+The feature menu (F10) offers three graphics quality levels: high, medium and low.</p>
+<p>Saved games are written to <code>lib\save</code> in the extracted folder. The programs in the <code>cores</code> folder are started by the screen side and do not run on their own.</p>
+<p>Hold a direction key to walk, and hold Shift with it to run. On a controller, the D-pad walks; tilt the left stick slightly to walk, and fully to run.</p>
+
+<h3>Android</h3>
+<ol>
+<li>Download <code>HengbandHD-solo-android.apk</code> on your phone or tablet, open it and install it. You need to allow installing apps from unknown sources.</li>
+<li>The first start takes a while, because about 1.1 GB of game data is unpacked on the device.</li>
+<li>Play with the on-screen controls.</li>
+</ol>
+<p>You need a 64-bit (arm64) device with Android 13 or later and about 5 GB of free space, including the downloaded APK. Graphics quality is set to low by default.</p>
+
+<h3>Language</h3>
+<p>The game supports English and Japanese. If it starts in Japanese, open the feature menu (F10) and change 言語 (Language) to English.</p>
+
+<h2>Release history</h2>
+<ul>
+<li>2026-12-31 … The player's look now follows race, sex, class and equipment. Added two-handed and shooting animations. Updated spell, arrow and throwing effects. The view in front is now cut away in a circle, and only when the player is hidden behind buildings, trees and the like. Fixed movement with the left stick or a held direction key in real-time mode and with the Original window design. Updated dungeon trees, campfires and quest entrances. Fixed black holes in dungeon walls. Fixed walls turning transparent in corridors when the player was not hidden. Bug fixes.</li>
+<li>2026-12-28 … Remade the walking and running animations of humanoid players and monsters.</li>
+<li>2026-12-27 … The player, monsters and items are now 3D models (you can switch back to tiles). Changed the walking and running controls. Updated towns and dungeons. Changed how objects in front are cut away. Bug fixes.</li>
+<li>2026-12-14 … Options are now shared by all saved games. Aligned the character sheet (C). The minimap now shows the surface and towns. UI updates. Bug fixes.</li>
+<li>2026-12-13 … Fixed the first-person view and its controls. Less dust in the air. Added the Android version.</li>
+<li>2026-11-29 … First release.</li>
+</ul>
+
+<h2>Feedback</h2>
+<p>Please report problems on <a href="https://github.com/higesho/hengband-hd2d-solo/issues">GitHub Issues</a>.
+This is an unofficial derivative, so please do not report them to the official Hengband repository.</p>
+
+<h2>Credits</h2>
+<ul>
+<li>Thanks to the authors and contributors of Hengband, its ancestors ZAngband, Angband, Umoria and Moria, and Tangband.</li>
+<li>Released under the Moria/Angband licence. See <code>LICENSE</code>, <code>THIRD-PARTY-NOTICES.txt</code> and the <code>licenses</code> folder in the zip.</li>
+<li>Some town, wilderness and dungeon textures are downscaled <a href="https://polyhaven.com/">Poly Haven</a> assets (CC0).</li>
+<li>The player, monster and item models were made with the AI tools Qwen-Image and TRELLIS.2. The humanoid skeleton and animations are from <a href="https://quaternius.com/">Quaternius</a> (CC0).</li>
+<li>Use this software at your own risk.</li>
+</ul>
+</div>
+</main>
+
+<footer class="foot i18n" lang="en"><div class="band">
+  <p>An unofficial derivative, not affiliated with the Hengband development team.</p>
+  <p>Hengband is the work of the Hengband development team and the authors of the games it is based on.</p>
+</div></footer>
+
+<script>
+/* 言語の切り替え。選んだものは次に来たときも使う。 */
+(function () {
+  var d = document.documentElement, btns = document.querySelectorAll('[data-set-lang]');
+  function apply(l) {
+    d.setAttribute('data-lang', l);
+    d.lang = l;
+    document.title = (l === 'en') ? 'Hengband HD Standalone' : '変愚蛮怒HD 単体版';
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-set-lang') === l ? 'true' : 'false');
+    }
+  }
+  for (var i = 0; i < btns.length; i++) {
+    btns[i].addEventListener('click', function () {
+      var l = this.getAttribute('data-set-lang');
+      try { localStorage.setItem('hd2d-lang', l); } catch (e) {}
+      apply(l);
+    });
+  }
+  apply(d.getAttribute('data-lang') === 'en' ? 'en' : 'ja');
+})();
+</script>
 </body>
 </html>

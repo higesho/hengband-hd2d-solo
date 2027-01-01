@@ -33,6 +33,7 @@ zip を展開して `HengbandHd2d.exe` を起動してください。最初の�
 - Microsoft Visual C++ 再頒布可能パッケージ（x64）。入っていないと、ウィンドウが出る前に終了します
 - ゲーム本体（コア）の exe は `cores\` の中にあります。画面側から起動される作りなので、単体では起動しません
 - 画質は機能メニューで高・中・低の 3 段から選べます
+- 初めて起動したときは、OS の言語が日本語なら日本語、それ以外なら英語で表示します。言語は機能メニュー（F10）の「言語」で変えられます
 - 主人公・怪物・アイテムは、機能メニュー（F10）の「機能」→「絵づくり」で、タイルの絵にも切り替えられます
 - 方向キーを押し続けると歩き、Shift を押しながら方向キーを押すと走ります。コントローラーでは十字キーで歩き、左スティックは浅く倒すと歩き、深く倒すと走ります
 
@@ -117,6 +118,7 @@ Extract the zip and run `HengbandHd2d.exe`. Choose Hengband or Tangband on the f
 - Microsoft Visual C++ Redistributable (x64). Without it, the program exits before a window appears
 - The game core executables are in `cores\`. They are started by the screen side and do not run on their own
 - The feature menu offers three graphics quality levels (high, medium and low)
+- On first start the game uses English, or Japanese on a Japanese OS. You can change it under Language in the feature menu (F10)
 - The player, monsters and items can be switched to tiles from the feature menu (F10), under Visuals
 - Hold a direction key to walk, or Shift and a direction key to run. On a controller, the D-pad walks; the left stick walks when tilted slightly and runs when pushed far
 
